@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampung Manggis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .menu-enter {
+      max-height: 0;
+      opacity: 0;
+    }
+    .menu-enter-active {
+      max-height: 500px;
+      opacity: 1;
+      transition: max-height 0.5s ease, opacity 0.5s ease;
+    }
+    .menu-exit {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .menu-exit-active {
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.5s ease;
+    }
+  </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white fixed w-full top-0 shadow-lg z-50">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <div class="flex items-center space-x-3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Coat_of_arms_of_Indonesia_Garuda_Pancasila.svg/1200px-Coat_of_arms_of_Indonesia_Garuda_Pancasila.svg.png" alt="Logo Desa" class="h-10 w-10">
+        <h1 class="text-xl font-bold">Kampung Manggis</h1>
+      </div>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#profil" class="hover:text-yellow-300">Profil</a>
+        <a href="#galeri" class="hover:text-yellow-300">Galeri</a>
+        <a href="#layanan" class="hover:text-yellow-300">Layanan</a>
+        <a href="#lokasi" class="hover:text-yellow-300">Lokasi</a>
+        <a href="#kontak" class="hover:text-yellow-300">Kontak</a>
+      </nav>
+      <!-- Hamburger / Close button -->
+      <button id="menu-btn" class="md:hidden focus:outline-none">
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+      <nav class="flex flex-col space-y-2 p-4 font-medium text-gray-800">
+        <a href="#profil" class="hover:text-indigo-600 transition">Profil</a>
+        <a href="#galeri" class="hover:text-indigo-600 transition">Galeri</a>
+        <a href="#layanan" class="hover:text-indigo-600 transition">Layanan</a>
+        <a href="#lokasi" class="hover:text-indigo-600 transition">Lokasi</a>
+        <a href="#kontak" class="hover:text-indigo-600 transition">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="h-screen flex items-center justify-center bg-cover bg-center relative" style="background-image: url('https://source.unsplash.com/1600x900/?village,indonesia');">
+    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+    <div class="relative z-10 text-center text-white animate-fade-in">
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow">Selamat Datang di Website Resmi</h2>
+      <h3 class="text-3xl md:text-5xl font-bold drop-shadow">Kampung Manggis</h3>
+      <p class="mt-4 text-lg md:text-xl drop-shadow">Kec. Sejuk, Kab. Asri</p>
+    </div>
+  </section>
+
+  <!-- Menu Informasi -->
+  <section id="layanan" class="bg-gradient-to-r from-purple-700 to-indigo-700 text-white py-12 px-6">
+    <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="p-4 bg-white text-gray-800 rounded-xl shadow hover:scale-105 transform transition cursor-pointer">
+        <h4 class="font-bold mb-2">Pemerintahan</h4>
+        <p class="text-sm">Struktur & Aparatur Desa</p>
+      </div>
+      <div class="p-4 bg-white text-gray-800 rounded-xl shadow hover:scale-105 transform transition cursor-pointer">
+        <h4 class="font-bold mb-2">Statistik</h4>
+        <p class="text-sm">Data Penduduk & Wilayah</p>
+      </div>
+      <div class="p-4 bg-white text-gray-800 rounded-xl shadow hover:scale-105 transform transition cursor-pointer">
+        <h4 class="font-bold mb-2">Produk</h4>
+        <p class="text-sm">Hasil Perkebunan & UMKM</p>
+      </div>
+      <div class="p-4 bg-white text-gray-800 rounded-xl shadow hover:scale-105 transform transition cursor-pointer">
+        <h4 class="font-bold mb-2">Layanan</h4>
+        <p class="text-sm">Informasi & Administrasi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Kampung -->
+  <section id="profil" class="container mx-auto py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-8">Profil Kampung</h2>
+    <p class="text-center max-w-3xl mx-auto text-lg leading-relaxed">
+      Kampung Manggis adalah desa wisata yang terkenal dengan hasil perkebunan manggisnya.
+      Selain itu, kampung ini juga menawarkan keindahan alam, budaya lokal, serta keramahan warganya.
+      Cocok untuk liburan keluarga, wisata edukasi, maupun sekadar menikmati ketenangan alam.
+    </p>
+  </section>
+
+  <!-- Galeri Foto -->
+  <section id="galeri" class="bg-gray-100 py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">Galeri Foto</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <img src="https://source.unsplash.com/400x300/?mango,fruit" class="w-full h-64 object-cover rounded-2xl shadow hover:scale-105 transform transition" />
+      <img src="https://source.unsplash.com/400x300/?village,green" class="w-full h-64 object-cover rounded-2xl shadow hover:scale-105 transform transition" />
+      <img src="https://source.unsplash.com/400x300/?farmer,indonesia" class="w-full h-64 object-cover rounded-2xl shadow hover:scale-105 transform transition" />
+      <img src="https://source.unsplash.com/400x300/?nature,river" class="w-full h-64 object-cover rounded-2xl shadow hover:scale-105 transform transition" />
+      <img src="https://source.unsplash.com/400x300/?garden,fruit" class="w-full h-64 object-cover rounded-2xl shadow hover:scale-105 transform transition" />
+      <img src="https://source.unsplash.com/400x300/?forest,village" class="w-full h-64 object-cover rounded-2xl shadow hover:scale-105 transform transition" />
+    </div>
+  </section>
+
+  <!-- Lokasi -->
+  <section id="lokasi" class="container mx-auto py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-8">Lokasi</h2>
+    <div class="flex flex-col md:flex-row items-center gap-8">
+      <div class="flex-1 text-lg leading-relaxed">
+        <p>Kampung Manggis berlokasi di daerah pedesaan yang sejuk dan asri, mudah dijangkau dari pusat kota.</p>
+        <p class="mt-4">Alamat: Jl. Perkebunan No. 12, Desa Manggis, Indonesia</p>
+      </div>
+      <div class="flex-1">
+        <iframe class="w-full h-80 rounded-2xl shadow" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1984.274!2d106.816666!3d-6.200000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwNDknMDAuMCJF!5e0!3m2!1sid!2sid!4v1670000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="bg-gradient-to-r from-indigo-800 to-purple-800 text-white py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-8">Kontak Kami</h2>
+    <div class="max-w-xl mx-auto text-center">
+      <p class="mb-4">Hubungi kami untuk informasi lebih lanjut atau kunjungan wisata:</p>
+      <p class="mb-2">📞 0812-3456-7890</p>
+      <p class="mb-2">✉️ kampungmanggis@example.com</p>
+      <p>📍 Desa Manggis, Indonesia</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 text-center py-6">
+    <p>&copy; 2025 Kampung Manggis. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    let isOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      if (!isOpen) {
+        mobileMenu.classList.remove('hidden', 'menu-exit', 'menu-exit-active');
+        mobileMenu.classList.add('menu-enter');
+        requestAnimationFrame(() => {
+          mobileMenu.classList.add('menu-enter-active');
+        });
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        isOpen = true;
+      } else {
+        mobileMenu.classList.remove('menu-enter', 'menu-enter-active');
+        mobileMenu.classList.add('menu-exit');
+        requestAnimationFrame(() => {
+          mobileMenu.classList.add('menu-exit-active');
+        });
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 500);
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        isOpen = false;
+      }
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+        if (window.innerWidth < 768) {
+          mobileMenu.classList.remove('menu-enter', 'menu-enter-active');
+          mobileMenu.classList.add('menu-exit');
+          requestAnimationFrame(() => {
+            mobileMenu.classList.add('menu-exit-active');
+          });
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 500);
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          isOpen = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
